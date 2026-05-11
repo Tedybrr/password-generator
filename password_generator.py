@@ -1,37 +1,41 @@
-# guarantee required categories up front (e.g., at least one digit, one special),
-# then fill the rest randomly,
-# then shuffle.
-
-import secrets #designed for cryptographic use
+import secrets
 import string
 import random
 
+
 def generate_password(min_len, numbers=True, special_chars=True):
-    letters = string.ascii_letters #lower and upper case letters
+    letters = string.ascii_letters
     digits = string.digits
     special = string.punctuation
 
     characters = list(letters)
-    pwd = []
+    password = []
 
     if numbers:
-        pwd.append(secrets.choice(digits))
+        password.append(secrets.choice(digits))
         characters.extend(digits)
 
     if special_chars:
-        pwd.append(secrets.choice(special))
+        password.append(secrets.choice(special))
         characters.extend(special)
 
-    while len(pwd) < min_len:
-        pwd.append(secrets.choice(characters))
+    while len(password) < min_len:
+        password.append(secrets.choice(characters))
 
-    random.shuffle(pwd) #shuffle to avoid prediction
+    random.shuffle(password)
 
-    return ''.join(pwd)
+    return ''.join(password)
 
 
-min_len = int(input('Enter the minimum length: '))
-has_number = input('Do you want to have numbers? (y/n): ').lower() == 'y'
-has_special = input('Do you want to have special characters? (y/n): ').lower() == 'y'
-pwd = generate_password(min_len, has_number, has_special)
-print(f'The generated password is {pwd}')
+def main():
+    min_len = int(input("Enter the minimum length: "))
+    has_number = input("Include numbers? (y/n): ").lower() == "y"
+    has_special = input("Include special characters? (y/n): ").lower() == "y"
+
+    password = generate_password(min_len, has_number, has_special)
+
+    print(f"\nGenerated password: {password}")
+
+
+if __name__ == "__main__":
+    main()
